@@ -5,8 +5,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../../styles/colors";
 
 export function CustomDrawerContent(props: any) {
-  const parentTabRouteName = "Menu";
-
   return (
     <DrawerContentScrollView {...props} contentContainerStyle={{ flex: 1 }}>
       
@@ -18,7 +16,7 @@ export function CustomDrawerContent(props: any) {
       <TouchableOpacity
         style={styles.item}
         onPress={() =>
-          props.navigation.navigate(parentTabRouteName, { screen: "Galeria" })
+          props.navigation.navigate("Menu", { screen: "Galeria" })
         }
       >
         <Ionicons name="images" size={20} color={colors.white} />
@@ -29,18 +27,18 @@ export function CustomDrawerContent(props: any) {
       <TouchableOpacity
         style={styles.item}
         onPress={() =>
-          props.navigation.navigate(parentTabRouteName, { screen: "Câmera" })
+          props.navigation.navigate("Menu", { screen: "Câmera" })
         }
       >
         <Ionicons name="camera" size={20} color={colors.white} />
         <Text style={styles.itemText}>Câmera</Text>
       </TouchableOpacity>
 
-      {/* MAPA*/}
+      {/* MAPA */}
       <TouchableOpacity
         style={styles.item}
         onPress={() =>
-          props.navigation.navigate(parentTabRouteName, { screen: "Mapa" })
+          props.navigation.navigate("Menu", { screen: "Mapa" })
         }
       >
         <Ionicons name="map" size={20} color={colors.white} />

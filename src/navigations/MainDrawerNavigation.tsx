@@ -1,13 +1,9 @@
 import React from "react";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { colors } from "../styles/colors";
-import { BottomTabNavigation } from "./BottomTabNavigation";
 import { CustomDrawerContent } from "../components/CustomDrawerContent";
 
-
-import { GaleriaScreen } from "../screens/Galeria";
-import { CameraScreen } from "../screens/Camera";
-import { MapScreen } from "../screens/Map";
+import { StackNavigation } from "./StackNavigation";
 
 const Drawer = createDrawerNavigator();
 
@@ -19,35 +15,13 @@ export function MainDrawerNavigation() {
         headerStyle: { backgroundColor: colors.primary },
         headerTintColor: colors.white,
         drawerStyle: { backgroundColor: colors.primary },
+        headerShown: false
       }}
     >
-
-      {/* Mantém a navegação Tab */}
       <Drawer.Screen 
         name="Menu" 
-        component={BottomTabNavigation} 
-        options={{ headerShown: false }} 
+        component={StackNavigation}
       />
-
-      {/* Add itens individuais ao Drawer */}
-      <Drawer.Screen 
-        name="Galeria" 
-        component={GaleriaScreen} 
-        options={{ title: "Minha Galeria" }} 
-      />
-
-      <Drawer.Screen 
-        name="Câmera" 
-        component={CameraScreen} 
-        options={{ title: "Câmera" }} 
-      />
-
-      <Drawer.Screen 
-        name="Mapa" 
-        component={MapScreen} 
-        options={{ title: "Mapa" }} 
-      />
-
     </Drawer.Navigator>
   );
 }
